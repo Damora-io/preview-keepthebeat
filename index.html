@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Keep the Beat | NurseCare Link</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Tap CPR compressions for 60 seconds and hold the beat.">
+<meta name="theme-color" content="#120b0c">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KeepTheBeat">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Keep the Beat">
+<meta property="og:description" content="60 seconds. One heart. Can you hold the beat?">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://keepthebeat.damora.ca/">
+<meta property="og:image" content="https://keepthebeat.damora.ca/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="load">
+<main id="stage">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <h1 class="sr" id="h1">Keep the Beat</h1>
+
+  <header class="bar">
+    <img id="logo" src="assets/logo.svg" alt="NurseCare Link">
+    <span class="pv">Preview</span>
+    <p class="stat time"><b id="left">60</b><span id="leftl">seconds left</span></p>
+    <p class="stat on"><b id="on">0</b><span id="onl">on the beat</span></p>
+    <button id="stop" class="chip" type="button">Stop</button>
+    <button id="mute" type="button" aria-pressed="false" aria-label="Mute sound">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 19v10h7l10 8V11L14 19z"/><path class="wv" d="M31 18c4 3 4 9 0 12M36 13c8 6 8 16 0 22"/><path class="x" d="M31 19l10 10M41 19L31 29"/></svg>
+    </button>
+  </header>
+
+  <section class="panel p-start">
+    <p class="lede" id="intro"></p>
+    <button class="btn" id="start" type="button"></button>
+    <button class="btn ghost" id="practice" type="button"></button>
+    <p class="small"><span class="sm"></span> <span class="by">Game by Damora</span></p>
+  </section>
+
+  <section class="play" aria-hidden="true">
+    <p id="word"></p>
+    <p id="hint"></p>
+    <div class="gauge"><i class="band"></i><i class="dot"></i><span class="lo">100</span><span class="hi">120</span></div>
+    <p class="psm"></p>
+  </section>
+
+  <section class="panel p-end" aria-live="polite">
+    <p class="line" id="line"></p>
+    <p class="avg" id="avg"></p>
+    <button class="btn" id="claim" type="button"></button>
+    <div class="two"><button class="btn ghost" id="again" type="button"></button><button class="btn ghost" id="share" type="button"></button></div>
+    <p class="small"><span class="sm"></span> <span class="by">Game by Damora</span></p>
+  </section>
+
+  <section class="sheet p-claim">
+    <form id="form" novalidate autocomplete="off">
+      <h2>Claim your prize</h2>
+      <p class="prize">Example prize: <b id="prize"></b></p>
+      <p class="preview">This is a preview. Nothing you type is sent or saved.</p>
+      <label for="name">Name</label><input id="name" type="text" autocomplete="off" autocapitalize="words" maxlength="60"><span class="err" id="e-name" role="alert"></span>
+      <label for="phone">Phone number</label><input id="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="20"><span class="err" id="e-phone" role="alert"></span>
+      <label class="tick" for="ok"><input id="ok" type="checkbox"><span id="consent"></span></label>
+      <button class="btn" type="submit">Claim</button>
+      <button class="text" id="back" type="button">Back to my score</button>
+    </form>
+  </section>
+
+  <section class="sheet p-lead">
+    <div class="wrap">
+      <h2 id="leadh"></h2>
+      <article class="lead" aria-label="Example lead">
+        <p class="new"><b>New lead</b><span id="l-time"></span></p>
+        <p class="who" id="l-name"></p>
+        <p class="num" id="l-phone"></p>
+        <dl><div><dt>Score</dt><dd id="l-score"></dd></div><div><dt>Average rate</dt><dd id="l-rate"></dd></div><div><dt>Example prize</dt><dd id="l-prize"></dd></div><div><dt>OK to text about classes</dt><dd id="l-ok"></dd></div></dl>
+      </article>
+      <p class="preview">Preview only. Nothing was sent or saved. In the live game, this reaches the team as soon as someone claims.</p>
+      <button class="btn" id="again2" type="button"></button>
+      <p class="small"><span class="by">Game by Damora</span></p>
+    </div>
+  </section>
+
+  <section class="sheet p-menu">
+    <div class="wrap">
+      <p class="psm preview"></p>
+      <h2>Practice timer</h2>
+      <div class="pick">
+        <button type="button" id="m-hands"><b>Hands only</b><span>Pushes, no breaks</span></button>
+        <button type="button" id="m-302"><b>30 and 2</b><span>30 pushes, 2 breaths</span></button>
+      </div>
+      <h3>The basics <small>Adults only</small></h3>
+      <ol id="basics"></ol>
+      <button class="text" id="menuback" type="button">Back to the game</button>
+      <p class="small"><span class="by">Preview. Game by Damora</span></p>
+    </div>
+  </section>
+  <p id="toast" role="status"></p>
+</main>
+<noscript>This game needs JavaScript.</noscript>
+<!-- a copy of config.json so the game also opens by double-click; written by checks/embed-config.mjs -->
+<script type="application/json" id="cfg">{"name":"Keep the Beat","titleLines":["Keep the","Beat"],"business":"NurseCare Link","logo":"assets/logo.svg","colours":{"ink":"#120b0c","blush":"#ffd5d5","rose":"#e5a3a3","hot":"#c4246a","night":["#120b0c","#3b0c22","#7f1745","#c4246a"]},"roses":["assets/rose-20.svg","assets/rose-31.svg","assets/rose-10.svg","assets/rose-22.svg","assets/rose-01.svg","assets/rose-30.svg","assets/rose-12.svg"],"seconds":60,"rate":{"low":100,"high":120,"guide":110,"guideBeats":8,"guideSeconds":15},"practice":{"switchSeconds":120,"pushes":30,"breathBeats":9},"prize":"a free CPR class spot","words":{"intro":"Tap CPR compressions for 60 seconds. Stay between 100 and 120 a minute.","start":"Start","practice":"Practice timer","listen":"Listen","listenHint":"This is the beat","join":"Tap along","joinHint":"Anywhere on the screen","faster":"Faster","slower":"Slower","steady":"Steady","hold":"Hold that","none":"Tap","alone":"The guide is off. Hold it on your own.","perMinute":"a minute","dropped":"You left the screen, so that round was dropped.","lines":[[57,"A full heart. That is the beat."],[45,"Steady hands. So close to a full heart."],[28,"You found the beat. Now hold it longer."],[10,"You had it for a moment. Go find it again."],[0,"Everyone starts somewhere. Have another go."]],"claim":"Claim your prize","again":"Play again","challenge":"Challenge a friend","challengeText":"I kept the beat for {s} of 60 seconds. Can you?","copied":"Link copied","consent":"Optional: NurseCare Link can text me about CPR classes. I can say stop any time.","small":"A game, not CPR training. Learn it properly in a class. In an emergency, call 911.","practiceSmall":"For practice. In a real emergency, call 911 and follow the operator.","basics":["Call 911 and send someone for an AED.","Push hard and fast in the centre of the chest.","100 to 120 pushes a minute.","At least 5 cm deep, no more than 6 cm.","Let the chest come all the way back up.","30 pushes, then 2 breaths, if you're trained and able.","Use the AED as soon as it arrives.","Swap about every 2 minutes."]}}</script>
+<script src="game.js"></script>
+</body>
+</html>

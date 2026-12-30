@@ -1,0 +1,48 @@
+{
+  "name": "Keep the Beat",
+  "titleLines": ["Keep the", "Beat"],
+  "business": "NurseCare Link",
+  "logo": "assets/logo.svg",
+  "colours": { "ink": "#120b0c", "blush": "#ffd5d5", "rose": "#e5a3a3", "hot": "#c4246a", "night": ["#120b0c", "#3b0c22", "#7f1745", "#c4246a"] },
+  "roses": ["assets/rose-20.svg", "assets/rose-31.svg", "assets/rose-10.svg", "assets/rose-22.svg", "assets/rose-01.svg", "assets/rose-30.svg", "assets/rose-12.svg"],
+  "seconds": 60,
+  "rate": { "low": 100, "high": 120, "guide": 110, "guideBeats": 8, "guideSeconds": 15 },
+  "practice": { "switchSeconds": 120, "pushes": 30, "breathBeats": 9 },
+  "prize": "a free CPR class spot",
+  "words": {
+    "intro": "Tap CPR compressions for 60 seconds. Stay between 100 and 120 a minute.",
+    "start": "Start",
+    "practice": "Practice timer",
+    "listen": "Listen", "listenHint": "This is the beat",
+    "join": "Tap along", "joinHint": "Anywhere on the screen",
+    "faster": "Faster", "slower": "Slower", "steady": "Steady", "hold": "Hold that", "none": "Tap",
+    "alone": "The guide is off. Hold it on your own.",
+    "perMinute": "a minute",
+    "dropped": "You left the screen, so that round was dropped.",
+    "lines": [
+      [57, "A full heart. That is the beat."],
+      [45, "Steady hands. So close to a full heart."],
+      [28, "You found the beat. Now hold it longer."],
+      [10, "You had it for a moment. Go find it again."],
+      [0, "Everyone starts somewhere. Have another go."]
+    ],
+    "claim": "Claim your prize",
+    "again": "Play again",
+    "challenge": "Challenge a friend",
+    "challengeText": "I kept the beat for {s} of 60 seconds. Can you?",
+    "copied": "Link copied",
+    "consent": "Optional: NurseCare Link can text me about CPR classes. I can say stop any time.",
+    "small": "A game, not CPR training. Learn it properly in a class. In an emergency, call 911.",
+    "practiceSmall": "For practice. In a real emergency, call 911 and follow the operator.",
+    "basics": [
+      "Call 911 and send someone for an AED.",
+      "Push hard and fast in the centre of the chest.",
+      "100 to 120 pushes a minute.",
+      "At least 5 cm deep, no more than 6 cm.",
+      "Let the chest come all the way back up.",
+      "30 pushes, then 2 breaths, if you're trained and able.",
+      "Use the AED as soon as it arrives.",
+      "Swap about every 2 minutes."
+    ]
+  }
+}
